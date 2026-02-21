@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohan. | Earn Rewards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- Premium Color UI & Global Styles --- */
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --gold: #fbbf24;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Navbar --- */
+        header {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .menu a.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Ads Section --- */
+        .ad-banner {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #333;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- Auth Cards (Login/Register) --- */
+        .auth-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 14px;
+            left: 15px;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        /* File input styling */
+        .file-upload {
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-upload label {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        button.btn-main {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.btn-main:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .toggle-link span {
+            color: var(--primary);
+        }
+
+        /* --- Dashboard Area (Hidden initially) --- */
+        #dashboard-section {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .profile-header {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .balance-box {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid var(--gold);
+        }
+
+        .balance-box h3 {
+            color: var(--gold);
+            font-size: 28px;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .task-card button {
+            padding: 8px 15px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Mohan.</div>
+        <div class="menu">
+            <a href="#policy"><i class="fa-solid fa-shield-halved"></i> Policy</a>
+            <a href="https://wa.me/919046908783" class="whatsapp" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> Chat
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="ad-banner">
+            <i class="fa-solid fa-rectangle-ad"></i> Sponsored Ad Running Here...
+        </div>
+
+        <div id="auth-section" class="auth-card">
+            
+            <div id="register-form">
+                <h2><i class="fa-solid fa-user-plus"></i> Create Account</h2>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="reg-phone" placeholder="Mobile Number (+91)" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-pass" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="reg-confirm-pass" placeholder="Confirm Password" required>
+                </div>
+                
+                <div class="file-upload">
+                    <label for="profile-upload">
+                        <i class="fa-solid fa-camera"></i> Upload Profile Photo
+                    </label>
+                    <input type="file" id="profile-upload" accept="image/*">
+                </div>
+
+                <button class="btn-main" onclick="handleRegister()">Register</button>
+                <div class="toggle-link" onclick="toggleAuth()">Already have an account? <span>Login</span></div>
+            </div>
+
+            <div id="login-form" style="display: none;">
+                <h2><i class="fa-solid fa-right-to-bracket"></i> Login</h2>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="login-phone" placeholder="Mobile Number" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-pass" placeholder="Password" required>
+                </div>
+                <button class="btn-main" onclick="handleLogin()">Login</button>
+                <div class="toggle-link" onclick="toggleAuth()">Don't have an account? <span>Register</span></div>
+            </div>
+        </div>
+
+        <div id="dashboard-section">
+            <div class="profile-header">
+                <img id="user-display-pic" src="https://via.placeholder.com/80" alt="Profile" class="profile-pic">
+                <h3 id="user-display-phone">User</h3>
+                <div class="balance-box">
+                    <p>Total Earning</p>
+                    <h3 id="user-balance">₹ 0.00</h3>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 10px; color: var(--primary);">Available Tasks</h3>
+            <div class="task-list">
+                <div class="task-card">
+                    <div>
+                        <h4><i class="fa-brands fa-youtube"></i> Watch Video Ad</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Reward: ₹ 5.00</p>
+                    </div>
+                    <button onclick="completeTask(5, this)">Start Task</button>
+                </div>
+                <div class="task-card">
+                    <div>
+                        <h4><i class="fa-solid fa-link"></i> Click Website Link</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Reward: ₹ 2.50</p>
+                    </div>
+                    <button onclick="completeTask(2.5, this)">Start Task</button>
+                </div>
+            </div>
+            
+            <div class="ad-banner" style="margin-top: 20px;">
+                <i class="fa-solid fa-rectangle-ad"></i> Google AdSense Banner Space
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; by SQL 💉 | 2026 Mohan. All rights reserved.
+    </footer>
+
+    <script>
+        // State Variables
+        let userProfileData = {
+            phone: '',
+            photoUrl: 'https://via.placeholder.com/80',
+            balance: 0
+        };
+
+        // Handle Profile Image Preview
+        document.getElementById('profile-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                userProfileData.photoUrl = URL.createObjectURL(file);
+                alert("Profile Photo Selected Successfully!");
+            }
+        });
+
+        // Toggle Between Login and Register
+        function toggleAuth() {
+            const regForm = document.getElementById('register-form');
+            const loginForm = document.getElementById('login-form');
+            if (regForm.style.display === 'none') {
+                regForm.style.display = 'block';
+                loginForm.style.display = 'none';
+            } else {
+                regForm.style.display = 'none';
+                loginForm.style.display = 'block';
+            }
+        }
+
+        // Handle Registration
+        function handleRegister() {
+            const phone = document.getElementById('reg-phone').value;
+            const pass = document.getElementById('reg-pass').value;
+            const confirmPass = document.getElementById('reg-confirm-pass').value;
+
+            if(!phone || !pass) {
+                alert("Please fill all details!");
+                return;
+            }
+
+            if(pass !== confirmPass) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Save dummy data and show dashboard
+            userProfileData.phone = phone;
+            showDashboard();
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const phone = document.getElementById('login-phone').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(!phone || !pass) {
+                alert("Please enter phone and password!");
+                return;
+            }
+
+            // Assuming valid login, show dashboard
+            userProfileData.phone = phone;
+            showDashboard();
+        }
+
+        // Show Dashboard and Hide Auth
+        function showDashboard() {
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+            
+            // Populate Data
+            document.getElementById('user-display-phone').innerText = "+91 " + userProfileData.phone;
+            document.getElementById('user-display-pic').src = userProfileData.photoUrl;
+        }
+
+        // Handle Task Completion (Earning logic)
+        function completeTask(amount, btnElement) {
+            btnElement.innerText = "Processing...";
+            btnElement.disabled = true;
+            btnElement.style.background = "gray";
+
+            // Simulate a network delay of 2 seconds
+            setTimeout(() => {
+                userProfileData.balance += amount;
+                document.getElementById('user-balance').innerText = "₹ " + userProfileData.balance.toFixed(2);
+                btnElement.innerText = "Completed";
+                alert(`Task Completed! ₹ ${amount} added to your account.`);
+            }, 2000);
+        }
+    </script>
+</body>
+  </html>
+  
